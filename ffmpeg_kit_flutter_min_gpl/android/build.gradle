@@ -1,0 +1,49 @@
+apply plugin: 'com.android.library'
+
+android {
+    // Conditional for compatibility with AGP <4.2.
+    if (project.android.hasProperty("namespace")) {
+        namespace 'com.arthenica.ffmpegkit.flutter'
+    }
+
+    compileSdkVersion 35
+
+    defaultConfig {
+        minSdkVersion 24
+        targetSdkVersion 35
+        versionCode 603
+        versionName "6.0.3"
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            debuggable false
+            consumerProguardFiles 'consumer-rules.pro'
+        }
+    }
+    lintOptions {
+        disable 'GradleCompatible'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation 'androidx.annotation:annotation:1.5.0'
+    implementation files('libs/ffmpeg-kit-classes.jar')
+    implementation files('libs/smart-exception-common-0.2.1.jar')
+    implementation files('libs/smart-exception-java-0.2.1.jar')
+}
+
+// Exclude conflicting dependencies from being pulled into the main app
+configurations.all {
+    exclude group: 'com.google.android.play', module: 'core'
+    exclude group: 'com.google.android.play', module: 'core-common'
+}
